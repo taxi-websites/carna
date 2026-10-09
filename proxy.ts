@@ -29,6 +29,8 @@ export function proxy(request: NextRequest) {
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
+    pathname === "/admin" || pathname.startsWith("/admin/") ||
+    pathname === "/user-ms/v1/user/account-deletion-requests" ||
     pathname.includes("/images/") ||
     pathname === "/download/driver" ||
     pathname === "/carna-passenger" ||

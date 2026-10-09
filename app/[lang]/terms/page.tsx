@@ -4,6 +4,7 @@ import Header from "@/components/header"
 import { Footer } from "@/components/footer"
 import type { Language } from "@/lib/constant"
 import type { Metadata } from "next"
+import { AccountDeletionPolicy } from "@/components/account-deletion-policy"
 
 export async function generateMetadata({
   params,
@@ -39,6 +40,7 @@ export default async function TermsPage({
   return (
     <main>
       <Header lang={language} />
+      <AccountDeletionPolicy lang={language} kind="terms" />
       <TwoLanguageLegalPage
         titleEn="Terms & Conditions"
         titleAr="الشروط والأحكام"

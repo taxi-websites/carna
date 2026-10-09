@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Suspense } from "react"
 import type { Language } from "@/lib/constant"
 import { DELETE_ACCOUNT } from "@/lib/constant"
 import Header from "@/components/header"
@@ -74,7 +75,9 @@ export default async function DeleteAccountPage({
                   <CardDescription>{t.subtitle}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <DeleteAccountForm lang={language} />
+                  <Suspense fallback={<p>{rtl ? "جارٍ تحميل النموذج…" : "Loading request form…"}</p>}>
+                    <DeleteAccountForm lang={language} />
+                  </Suspense>
                 </CardContent>
               </Card>
             </div>

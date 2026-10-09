@@ -37,6 +37,7 @@ export function Footer({ language, className }: FooterProps) {
   ]
 
   const navLinks = [
+    { label: language === "ar" ? "انضم ككابتن" : "Join as a captain", href: `/${language}/driver-signup` },
     { label: t.footer.terms, href: `${t.legal.terms}?lang=${language}` },
     { label: t.footer.privacy, href: `${t.legal.privacy}?lang=${language}` },
   ]

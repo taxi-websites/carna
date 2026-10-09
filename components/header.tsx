@@ -71,6 +71,7 @@ export default function Header({ lang }: { lang: "en" | "ar" }) {
 
           {/* NAV (desktop only) */}
           <nav className="hidden sm:flex gap-6 text-sm opacity-80">
+            <Link href={`/${lang}/driver-signup`}>{lang === "ar" ? "انضم ككابتن" : "Join as a captain"}</Link>
             <Link href={`/${lang}/terms`} className="hover:opacity-100 transition-opacity">
               {legal.termsLabel}
             </Link>

@@ -285,7 +285,7 @@ export const STORE_LABELS: Record<
 
 
  export const PRIVACY_AR = `
-آخر تحديث: 2025
+آخر تحديث: 15 سبتمبر 2026
 
 توضح سياسة الخصوصية هذه كيفية قيام شركة Carna بجمع بياناتك الشخصية واستخدامها وتخزينها وحمايتها عند استخدام خدمات النقل والتوصيل والمزايدة عبر المنصة.
 
@@ -318,17 +318,17 @@ export const STORE_LABELS: Record<
 تلتزم Carna بتطبيق إجراءات تقنية وتنظيمية لحماية البيانات الشخصية، بما في ذلك التشفير، والتخزين الآمن، وتقييد الوصول، وحماية الخوادم.
 
 7. حقوق المستخدم
-يحق للمستخدمين الوصول إلى بياناتهم الشخصية وتعديلها، حذف صورة الملف الشخصي، تعطيل أذونات الموقع، إيقاف الرسائل التسويقية، وطلب حذف الحساب، مع الالتزام بالمتطلبات القانونية للاحتفاظ بالبيانات.
+يحق للمستخدمين الوصول إلى بياناتهم الشخصية وتعديلها، حذف صورة الملف الشخصي، تعطيل أذونات الموقع، إيقاف الرسائل التسويقية، وطلب حذف الحساب. يوضح قسم إلغاء التنشيط وحذف الحساب أعلاه النموذج والتحقق والمدة وتأكيد الإكمال لتطبيقَي Carna Passenger وCarna Driver.
 
 8. الاحتفاظ بالبيانات
-يتم الاحتفاظ بالبيانات الشخصية طوال مدة الحساب، وقد يتم الاحتفاظ بها بعد حذف الحساب إذا تطلب القانون ذلك.
+إلغاء التنشيط يُبقي الحساب وبياناته محفوظين؛ والحذف الدائم طلب مستقل. ينظم قسم إلغاء التنشيط وحذف الحساب أعلاه عملية الحذف وأي احتفاظ متبقٍ مطلوب قانوناً، بما يشمل بيان الفئات والأغراض ومدد الاحتفاظ أو معايير تحديدها.
 
 9. تحديثات السياسة
 يجوز لـ Carna تعديل سياسة الخصوصية في أي وقت. ويُعد الاستمرار في استخدام المنصة موافقة على السياسة المحدثة.
 `;
 
 export const PRIVACY_EN = `
-Last Updated: 2025
+Last Updated: September 15, 2026
 
 This Privacy Policy explains how Carna collects, uses, stores, and protects personal data when using the transportation, delivery, and bidding services available on the Platform.
 
@@ -361,10 +361,10 @@ Personal data may be shared between drivers and passengers as required to comple
 Carna applies technical and organizational measures to protect personal data, including encryption, secure storage, access controls, and server protection.
 
 7. User Rights
-Users have the right to access and update their personal data, remove profile images, disable location access, opt out of marketing communications, and request account deletion, subject to legal retention requirements.
+Users have the right to access and update their personal data, remove profile images, disable location access, opt out of marketing communications, and request account deletion. The Deactivation and account deletion section above explains the request form, verification, timing and completion confirmation for Carna Passenger and Carna Driver.
 
 8. Data Retention
-Personal data is retained for the duration of the user account and may be retained after account deletion where required by applicable laws.
+Deactivation retains the account and its data; permanent deletion is a separate request. The Deactivation and account deletion section above governs deletion and any remaining legally required retention, including disclosure of the categories, purposes and retention periods or criteria.
 
 9. Updates to This Policy
 Carna may update this Privacy Policy at any time. Continued use of the Platform constitutes acceptance of the updated Policy.
@@ -376,7 +376,7 @@ Carna may update this Privacy Policy at any time. Continued use of the Platform 
   // --------------------------------------
   
  export const TERMS_EN = `
-Last Updated: 2025
+Last Updated: September 15, 2026
 
 Please read these Terms and Conditions carefully before using the Carna platform.
 By accessing or using the Platform, you agree to be bound by these Terms.
@@ -421,7 +421,7 @@ Carna is not responsible for payments or disputes arising from transactions cond
 Users may rate each other to support safety, quality, and behavior evaluation.
 
 9. Account Suspension
-Carna may suspend or terminate accounts for fraud, misuse, manipulation, or repeated violations of these Terms.
+Carna may suspend or terminate accounts for fraud, misuse, manipulation, or repeated violations of these Terms. Voluntary deactivation and permanent deletion are distinct, as described in the Deactivation and account deletion section above. Data deletion and retention are governed by the Privacy Policy.
 
 10. Liability
 Carna is not responsible for damages, delays, user behavior, or outcomes related to trips or bidding.
@@ -439,7 +439,7 @@ Disputes may be resolved through arbitration where permitted.
 `;
 
 export const TERMS_AR = `
-آخر تحديث: 2025
+آخر تحديث: 15 سبتمبر 2026
 
 يرجى قراءة هذه الشروط والأحكام بعناية قبل استخدام منصة Carna.
 يُعد استخدامك للمنصة موافقة كاملة وملزمة على هذه الشروط.
@@ -484,7 +484,7 @@ export const TERMS_AR = `
 يتم استخدام التقييمات لتحسين السلامة وجودة الخدمة والسلوك.
 
 9. إيقاف الحساب
-يجوز لـ Carna إيقاف أو إنهاء الحساب في حال الاحتيال أو سوء الاستخدام أو التلاعب أو تكرار المخالفات.
+يجوز لـ Carna إيقاف أو إنهاء الحساب في حال الاحتيال أو سوء الاستخدام أو التلاعب أو تكرار المخالفات. إلغاء التنشيط الاختياري والحذف الدائم إجراءان مختلفان كما يوضح القسم أعلاه. تخضع مسائل حذف البيانات والاحتفاظ بها لسياسة الخصوصية.
 
 10. المسؤولية
 لا تتحمل Carna مسؤولية الأضرار أو التأخير أو سلوك المستخدمين أو نتائج الرحلات أو المزايدات.
@@ -606,54 +606,54 @@ export const DELETE_ACCOUNT: Record<
 > = {
   en: {
     title: "Delete Account",
-    subtitle: "Request to permanently delete your Carna account",
+    subtitle: "Request permanent deletion of your Carna Passenger or Carna Driver account",
     description:
-      "We're sorry to see you go. Please fill out the form below to submit your account deletion request. Our team will review your request and contact you shortly.",
-    warning: "Warning: This action cannot be undone. All your data will be permanently deleted.",
+      "Submit this form to request deletion of your account and associated personal data. You do not need to reinstall the app, sign in, call us, or send a separate email to start your request.",
+    warning: "Submitting a request does not immediately delete or deactivate your account. Permanent deletion cannot be undone once completed. Any legally required retention is explained in our Privacy Policy.",
     formTitle: "Account Deletion Request",
     phoneLabel: "Phone Number",
-    phonePlaceholder: "+962 7X XXX XXXX",
+    phonePlaceholder: "+963 … / +216 …",
     emailLabel: "Email Address",
     emailPlaceholder: "your@email.com (optional)",
     emailOptional: "Optional",
-    reasonLabel: "Reason for Deletion",
+    reasonLabel: "Reason for deletion (optional)",
     reasonPlaceholder: "Please tell us why you want to delete your account...",
     submitButton: "Submit Request",
     submitting: "Submitting...",
-    successMessage: "Your request has been submitted. We'll contact you soon.",
-    errorMessage: "Failed to submit request. Please try again.",
-    phoneError: "Phone number must start with +962 or +963",
+    successMessage: "Your deletion request has been saved for Carna administration. Your account has not been deleted yet. Keep your reference below.",
+    errorMessage: "We could not confirm submission. Your account has not been deleted. Please try again. If this continues, contact info@carnaapp.com.",
+    phoneError: "Enter your account phone number with + and its country code.",
     info: {
       title: "What happens next?",
-      point1: "Our team will review your request within 24-48 hours",
-      point2: "We'll contact you via phone or email to verify your identity",
-      point3: "Once confirmed, your account and data will be permanently deleted",
+      point1: "Your request is saved in Carna’s administration dashboard for manual processing.",
+      point2: "We verify ownership through a phone number or email already linked to the account, without requiring a separate support request.",
+      point3: "We delete your account and associated personal data, subject to applicable legal retention, and send completion confirmation to your verified contact.",
     },
   },
   ar: {
     title: "حذف الحساب",
-    subtitle: "طلب حذف حسابك في كارنا بشكل دائم",
+    subtitle: "طلب حذف حساب Carna Passenger أو Carna Driver بشكل دائم",
     description:
-      "يؤسفنا رؤيتك تغادر. يرجى ملء النموذج أدناه لتقديم طلب حذف الحساب. سيقوم فريقنا بمراجعة طلبك والتواصل معك قريباً.",
-    warning: "تحذير: هذا الإجراء لا يمكن التراجع عنه. سيتم حذف جميع بياناتك بشكل دائم.",
+      "أرسل هذا النموذج لطلب حذف حسابك والبيانات الشخصية المرتبطة به. لا تحتاج لإعادة تثبيت التطبيق أو تسجيل الدخول أو الاتصال بنا أو إرسال بريد منفصل لبدء الطلب.",
+    warning: "إرسال الطلب لا يحذف الحساب أو يلغي تنشيطه فوراً. لا يمكن التراجع عن الحذف الدائم بعد اكتماله. توضح سياسة الخصوصية الاستثناءات المتعلقة بالاحتفاظ بالبيانات المطلوب قانوناً.",
     formTitle: "طلب حذف الحساب",
     phoneLabel: "رقم الهاتف",
-    phonePlaceholder: "+962 7X XXX XXXX",
+    phonePlaceholder: "+963 … / +216 …",
     emailLabel: "البريد الإلكتروني",
     emailPlaceholder: "your@email.com (اختياري)",
     emailOptional: "اختياري",
-    reasonLabel: "سبب الحذف",
+    reasonLabel: "سبب الحذف (اختياري)",
     reasonPlaceholder: "يرجى إخبارنا لماذا تريد حذف حسابك...",
     submitButton: "إرسال الطلب",
     submitting: "جاري الإرسال...",
-    successMessage: "تم إرسال طلبك. سنتواصل معك قريباً.",
-    errorMessage: "فشل إرسال الطلب. يرجى المحاولة مرة أخرى.",
-    phoneError: "يجب أن يبدأ رقم الهاتف بـ +962 أو +963",
+    successMessage: "تم حفظ طلب الحذف لدى إدارة كارنا. لم يُحذف الحساب بعد. احتفظ بالرقم المرجعي أدناه.",
+    errorMessage: "تعذر تأكيد إرسال الطلب. لم يُحذف حسابك. يرجى المحاولة مجدداً. إذا استمرت المشكلة، تواصل عبر info@carnaapp.com.",
+    phoneError: "أدخل رقم هاتف الحساب مع علامة + ورمز الدولة.",
     info: {
       title: "ماذا سيحدث بعد ذلك؟",
-      point1: "سيقوم فريقنا بمراجعة طلبك خلال 24-48 ساعة",
-      point2: "سنتواصل معك عبر الهاتف أو البريد الإلكتروني للتحقق من هويتك",
-      point3: "بمجرد التأكيد، سيتم حذف حسابك وبياناتك بشكل دائم",
+      point1: "يُحفظ طلبك في لوحة إدارة كارنا للمعالجة اليدوية.",
+      point2: "نتحقق من ملكيتك باستخدام رقم هاتف أو بريد مرتبط مسبقاً بالحساب، دون إلزامك بفتح طلب دعم منفصل.",
+      point3: "نحذف حسابك وبياناته الشخصية مع مراعاة الاحتفاظ المطلوب قانوناً، ونرسل تأكيد الإكمال إلى وسيلة اتصالك التي جرى التحقق منها.",
     },
   },
 } as const

@@ -18,7 +18,7 @@ export default function TwoLanguageLegalPage({
       <section>
         <h1 className="mb-6 text-3xl font-bold">{titleEn}</h1>
         <div className="prose max-w-none">
-          <div>{contentEn}</div>
+          <div className="whitespace-pre-line">{contentEn}</div>
         </div>
       </section>
 
@@ -29,7 +29,7 @@ export default function TwoLanguageLegalPage({
       <section dir="rtl">
         <h1 className="mb-6 text-3xl font-bold text-right">{titleAr}</h1>
         <div className="prose max-w-none text-right">
-          <div>{contentAr}</div>
+          <div className="whitespace-pre-line">{contentAr}</div>
         </div>
       </section>
     </div>
