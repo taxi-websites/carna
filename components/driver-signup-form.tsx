@@ -19,7 +19,6 @@ export function DriverSignupForm({
   const t = signupMessages[locale];
   const [firstName, setFirst] = useState("");
   const [lastName, setLast] = useState("");
-  const [owns, setOwns] = useState<boolean | null>(null);
   const [category, setCategory] = useState("");
   const [phone, setPhone] = useState("");
   const [consent, setConsent] = useState(false);
@@ -43,7 +42,7 @@ export function DriverSignupForm({
     );
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (sending.current || owns !== true) return;
+    if (sending.current) return;
     const next: Record<string, string> = {};
     if (!firstName.trim() || firstName.trim().length > 100)
       next.firstName = t.nameInvalid;
@@ -79,7 +78,7 @@ export function DriverSignupForm({
           ...payload,
           submissionId: submission.current.id,
         }),
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(95000),
       });
       const data = await response.json();
       if (response.ok && data.received === true) {
@@ -168,129 +167,92 @@ export function DriverSignupForm({
           {showError("lastName")}
         </label>
       </div>
-      <fieldset>
-        <legend className="text-sm font-medium">{t.ownsVehicle}</legend>
+      <fieldset
+        aria-describedby={
+          errors.vehicleCategory ? "vehicleCategory-error" : undefined
+        }
+      >
+        <legend className="text-sm font-medium">{t.vehicleCategory}</legend>
         <div className="mt-3 grid grid-cols-2 gap-3">
-          {[true, false].map((value) => (
+          {(["PRIVATE", "PUBLIC"] as const).map((value) => (
             <label
-              key={String(value)}
-              className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 ${owns === value ? "border-primary bg-primary/5" : "border-border"}`}
+              key={value}
+              className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 ${category === value ? "border-primary bg-primary/5" : "border-border"}`}
             >
               <input
                 type="radio"
-                name="ownsVehicle"
-                checked={owns === value}
-                onChange={() => {
-                  setOwns(value);
-                  setErrors({});
-                  if (!value) {
-                    setCategory("");
-                    setPhone("");
-                    setConsent(false);
-                  }
-                }}
+                name="vehicleCategory"
+                value={value}
+                checked={category === value}
+                onChange={() => setCategory(value)}
                 required
               />
-              {value ? t.yes : t.no}
+              <CarFront className="h-4 w-4 text-primary" />
+              {t[value]}
             </label>
           ))}
         </div>
+        {showError("vehicleCategory")}
       </fieldset>
-      {owns === false && (
-        <p className="rounded-lg bg-muted p-5 leading-relaxed" role="status">
-          {t.noVehicle}
-        </p>
-      )}
-      {owns === true && (
-        <>
-          <fieldset
-            aria-describedby={
-              errors.vehicleCategory ? "vehicleCategory-error" : undefined
-            }
-          >
-            <legend className="text-sm font-medium">{t.vehicleCategory}</legend>
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              {(["PRIVATE", "PUBLIC"] as const).map((value) => (
-                <label
-                  key={value}
-                  className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 ${category === value ? "border-primary bg-primary/5" : "border-border"}`}
-                >
-                  <input
-                    type="radio"
-                    name="vehicleCategory"
-                    value={value}
-                    checked={category === value}
-                    onChange={() => setCategory(value)}
-                    required
-                  />
-                  <CarFront className="h-4 w-4 text-primary" />
-                  {t[value]}
-                </label>
-              ))}
-            </div>
-            {showError("vehicleCategory")}
-          </fieldset>
-          <label htmlFor="phoneNumber" className="block text-sm font-medium">
-            {t.phone}
-            <span className="ms-2 text-muted-foreground">
-              {market === "SY" ? t.countrySY : t.countryTN}
-            </span>
-            <input
-              id="phoneNumber"
-              name="phoneNumber"
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              dir="ltr"
-              required
-              maxLength={40}
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              onBlur={() => {
-                if (phone && !normalizeMobile(phone, market))
-                  setErrors((v) => ({ ...v, phoneNumber: t.phoneInvalid }));
-                else
-                  setErrors((v) => {
-                    const n = { ...v };
-                    delete n.phoneNumber;
-                    return n;
-                  });
-              }}
-              className={inputClass}
-              aria-invalid={!!errors.phoneNumber}
-              aria-describedby="phone-help phoneNumber-error"
-            />
-            {showError("phoneNumber")}
-            <span
-              id="phone-help"
-              className="mt-2 block text-xs font-normal leading-relaxed text-muted-foreground"
-            >
-              {t.phoneHelp}
-            </span>
-          </label>
-          <div>
-            <label className="flex items-start gap-3 text-sm leading-relaxed">
-              <input
-                type="checkbox"
-                required
-                checked={consent}
-                onChange={(e) => setConsent(e.target.checked)}
-                className="mt-1 h-4 w-4 shrink-0"
-              />
-              {t.consent}
-            </label>
-            {showError("contactConsent")}
-            <Link
-              href={`/${locale}/privacy-policy`}
-              className="ms-7 text-sm text-primary underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t.privacy}
-            </Link>
-          </div>
-        </>
-      )}
+      <label htmlFor="phoneNumber" className="block text-sm font-medium">
+        {t.phone}
+        <span className="ms-2 text-muted-foreground">
+          {market === "SY" ? t.countrySY : t.countryTN}
+        </span>
+        <input
+          id="phoneNumber"
+          name="phoneNumber"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          dir="ltr"
+          required
+          maxLength={40}
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          onBlur={() => {
+            if (phone && !normalizeMobile(phone, market))
+              setErrors((v) => ({ ...v, phoneNumber: t.phoneInvalid }));
+            else
+              setErrors((v) => {
+                const n = { ...v };
+                delete n.phoneNumber;
+                return n;
+              });
+          }}
+          className={inputClass}
+          aria-invalid={!!errors.phoneNumber}
+          aria-describedby="phone-help phoneNumber-error"
+        />
+        {showError("phoneNumber")}
+        <span
+          id="phone-help"
+          className="mt-2 block text-xs font-normal leading-relaxed text-muted-foreground"
+        >
+          {t.phoneHelp}
+        </span>
+      </label>
+      <div>
+        <label className="flex items-start gap-3 text-sm leading-relaxed">
+          <input
+            type="checkbox"
+            required
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
+            className="mt-1 h-4 w-4 shrink-0"
+          />
+          {t.consent}
+        </label>
+        {showError("contactConsent")}
+        <Link
+          href={`/${locale}/privacy-policy`}
+          className="ms-7 text-sm text-primary underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.privacy}
+        </Link>
+      </div>
       <div className="hidden" aria-hidden="true">
         <label>
           Website
@@ -304,7 +266,7 @@ export function DriverSignupForm({
       )}
       <Button
         type="submit"
-        disabled={busy || owns !== true}
+        disabled={busy}
         className="min-h-12 w-full gap-3 rounded-lg text-base"
       >
         {busy ? t.sending : t.submit}

@@ -1,5 +1,6 @@
 import { normalizeMobile } from "@/lib/driver-signup/phone";
 const MARKET = "SY";
+export const maxDuration = 100;
 export async function POST(request: Request) {
   const headers = { "Cache-Control": "no-store" };
   const url = process.env.RECRUITMENT_SERVICE_URL;
@@ -71,7 +72,8 @@ export async function POST(request: Request) {
       headers: { "Content-Type": "application/json", "X-Intake-Key": key },
       body: JSON.stringify(input),
       cache: "no-store",
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(85000),
+      redirect: "error",
     });
     const result = await response.json();
     return Response.json(result, { status: response.status, headers });
